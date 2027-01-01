@@ -6,23 +6,28 @@ package com.infimatrix.nova.models;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.List;
 import java.util.Map;
 
 /**
- * GroupSendEmailRequest model.
+ * Shared mixin for optional email attachment upload &amp; 35 MB validation.
  *
+ * @param attachments Optional list of email attachments (max 35 MB combined). Optional.
  * @param templateId JSON property template_id.
  * @param groupId JSON property group_id.
  * @param fallbackVariables JSON property fallback_variables. Optional.
+ * @param senderName JSON property sender_name. Optional.
  * @param senderEmail JSON property sender_email.
  * @param providerId JSON property provider_id. Optional.
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record GroupSendEmailRequest(
+    @JsonProperty("attachments") List<String> attachments,
     @JsonProperty("template_id") String templateId,
     @JsonProperty("group_id") String groupId,
     @JsonProperty("fallback_variables") Map<String, Object> fallbackVariables,
+    @JsonProperty("sender_name") String senderName,
     @JsonProperty("sender_email") String senderEmail,
     @JsonProperty("provider_id") String providerId
 ) {
@@ -34,13 +39,21 @@ public record GroupSendEmailRequest(
 
     /** Fluent builder for {@link GroupSendEmailRequest}. */
     public static final class Builder {
+        private List<String> attachments;
         private String templateId;
         private String groupId;
         private Map<String, Object> fallbackVariables;
+        private String senderName;
         private String senderEmail;
         private String providerId;
 
         private Builder() {
+        }
+
+        /** Sets {@code attachments}. */
+        public Builder attachments(List<String> value) {
+            this.attachments = value;
+            return this;
         }
 
         /** Sets {@code template_id}. */
@@ -61,6 +74,12 @@ public record GroupSendEmailRequest(
             return this;
         }
 
+        /** Sets {@code sender_name}. */
+        public Builder senderName(String value) {
+            this.senderName = value;
+            return this;
+        }
+
         /** Sets {@code sender_email}. */
         public Builder senderEmail(String value) {
             this.senderEmail = value;
@@ -75,7 +94,7 @@ public record GroupSendEmailRequest(
 
         /** Builds the immutable request. */
         public GroupSendEmailRequest build() {
-            return new GroupSendEmailRequest(templateId, groupId, fallbackVariables, senderEmail, providerId);
+            return new GroupSendEmailRequest(attachments, templateId, groupId, fallbackVariables, senderName, senderEmail, providerId);
         }
     }
 }

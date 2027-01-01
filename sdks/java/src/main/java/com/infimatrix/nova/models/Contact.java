@@ -22,6 +22,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * @param mobileNumber JSON property mobile_number.
  * @param timezone JSON property timezone. Optional.
  * @param status JSON property status. Optional.
+ * @param whatsappOptIn Whether this contact has opted in to receive WhatsApp messages. Optional.
+ * @param whatsappOptedOutAt Timestamp when this contact opted out of WhatsApp messages.
  * @param metadata JSON property metadata. Optional.
  * @param createdAt JSON property created_at.
  * @param updatedAt JSON property updated_at.
@@ -41,6 +43,8 @@ public record Contact(
     @JsonProperty("mobile_number") String mobileNumber,
     @JsonProperty("timezone") String timezone,
     @JsonProperty("status") String status,
+    @JsonProperty("whatsapp_opt_in") Boolean whatsappOptIn,
+    @JsonProperty("whatsapp_opted_out_at") String whatsappOptedOutAt,
     @JsonProperty("metadata") Object metadata,
     @JsonProperty("created_at") String createdAt,
     @JsonProperty("updated_at") String updatedAt

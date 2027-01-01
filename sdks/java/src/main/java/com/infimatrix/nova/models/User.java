@@ -18,6 +18,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * @param isActive Designates whether this user should be treated as active. Unselect this instead of deleting accounts. Optional.
  * @param isStaff Designates whether the user can log into this admin site.
  * @param isSuperuser Designates that this user has all permissions without explicitly assigning them.
+ * @param mustChangePassword JSON property must_change_password.
  * @param createdAt JSON property created_at.
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -31,6 +32,7 @@ public record User(
     @JsonProperty("is_active") Boolean isActive,
     @JsonProperty("is_staff") Boolean isStaff,
     @JsonProperty("is_superuser") Boolean isSuperuser,
+    @JsonProperty("must_change_password") Boolean mustChangePassword,
     @JsonProperty("created_at") String createdAt
 ) {
 }

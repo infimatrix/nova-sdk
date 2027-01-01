@@ -10,8 +10,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 /**
  * WebhookEventChoice model.
  *
- * @param key JSON property key.
- * @param label JSON property label.
+ * @param key Unique event subscription identifier e.g. 'email.delivered'
+ * @param label Human-readable event name
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)

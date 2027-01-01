@@ -17,6 +17,10 @@ public final class RoleEnum {
     public static final String SENDER = "SENDER";
     /** The value {@code "VIEWER"}. */
     public static final String VIEWER = "VIEWER";
+    /** The value {@code "EDITOR"}. */
+    public static final String EDITOR = "EDITOR";
+    /** The value {@code "OWNER"}. */
+    public static final String OWNER = "OWNER";
 
     private RoleEnum() {
     }

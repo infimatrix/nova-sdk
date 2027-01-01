@@ -10,7 +10,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 /**
  * TestEmailProviderRequest model.
  *
- * @param recipientEmail Recipient email address to receive the test email
+ * @param recipientEmail Mandatory recipient email address to receive the test email.
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)

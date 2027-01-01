@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Template model.
@@ -22,6 +23,7 @@ import java.util.List;
  * @param htmlContent JSON property html_content. Optional.
  * @param textContent JSON property text_content. Optional.
  * @param placeholders JSON property placeholders. Optional.
+ * @param attachments JSON property attachments.
  * @param createdAt JSON property created_at.
  * @param updatedAt JSON property updated_at.
  */
@@ -39,6 +41,7 @@ public record Template(
     @JsonProperty("html_content") String htmlContent,
     @JsonProperty("text_content") String textContent,
     @JsonProperty("placeholders") List<TemplatePlaceholder> placeholders,
+    @JsonProperty("attachments") List<Map<String, Object>> attachments,
     @JsonProperty("created_at") String createdAt,
     @JsonProperty("updated_at") String updatedAt
 ) {

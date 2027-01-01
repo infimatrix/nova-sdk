@@ -14,6 +14,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * @param recipientEmail JSON property recipient_email.
  * @param subject JSON property subject.
  * @param status JSON property status. Optional.
+ * @param failureReason User-friendly reason for dispatch or delivery failure when status is FAILED Optional.
  * @param metadata JSON property metadata. Optional.
  * @param createdAt JSON property created_at.
  */
@@ -24,6 +25,7 @@ public record RecentFailedMessage(
     @JsonProperty("recipient_email") String recipientEmail,
     @JsonProperty("subject") String subject,
     @JsonProperty("status") String status,
+    @JsonProperty("failure_reason") String failureReason,
     @JsonProperty("metadata") Object metadata,
     @JsonProperty("created_at") String createdAt
 ) {

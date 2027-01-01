@@ -6,10 +6,12 @@ package com.infimatrix.nova.models;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.List;
 
 /**
- * SendEmailRequest model.
+ * Shared mixin for optional email attachment upload &amp; 35 MB validation.
  *
+ * @param attachments Optional list of email attachments (max 35 MB combined). Optional.
  * @param recipientEmail JSON property recipient_email.
  * @param recipientName JSON property recipient_name. Optional.
  * @param senderName JSON property sender_name. Optional.
@@ -19,11 +21,13 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * @param textContent JSON property text_content. Optional.
  * @param templateId JSON property template_id. Optional.
  * @param templateName JSON property template_name. Optional.
+ * @param providerId JSON property provider_id. Optional.
  * @param note JSON property note. Optional.
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record SendEmailRequest(
+    @JsonProperty("attachments") List<String> attachments,
     @JsonProperty("recipient_email") String recipientEmail,
     @JsonProperty("recipient_name") String recipientName,
     @JsonProperty("sender_name") String senderName,
@@ -33,6 +37,7 @@ public record SendEmailRequest(
     @JsonProperty("text_content") String textContent,
     @JsonProperty("template_id") String templateId,
     @JsonProperty("template_name") String templateName,
+    @JsonProperty("provider_id") String providerId,
     @JsonProperty("note") String note
 ) {
 
@@ -43,6 +48,7 @@ public record SendEmailRequest(
 
     /** Fluent builder for {@link SendEmailRequest}. */
     public static final class Builder {
+        private List<String> attachments;
         private String recipientEmail;
         private String recipientName;
         private String senderName;
@@ -52,9 +58,16 @@ public record SendEmailRequest(
         private String textContent;
         private String templateId;
         private String templateName;
+        private String providerId;
         private String note;
 
         private Builder() {
+        }
+
+        /** Sets {@code attachments}. */
+        public Builder attachments(List<String> value) {
+            this.attachments = value;
+            return this;
         }
 
         /** Sets {@code recipient_email}. */
@@ -111,6 +124,12 @@ public record SendEmailRequest(
             return this;
         }
 
+        /** Sets {@code provider_id}. */
+        public Builder providerId(String value) {
+            this.providerId = value;
+            return this;
+        }
+
         /** Sets {@code note}. */
         public Builder note(String value) {
             this.note = value;
@@ -119,7 +138,7 @@ public record SendEmailRequest(
 
         /** Builds the immutable request. */
         public SendEmailRequest build() {
-            return new SendEmailRequest(recipientEmail, recipientName, senderName, senderEmail, subject, htmlContent, textContent, templateId, templateName, note);
+            return new SendEmailRequest(attachments, recipientEmail, recipientName, senderName, senderEmail, subject, htmlContent, textContent, templateId, templateName, providerId, note);
         }
     }
 }

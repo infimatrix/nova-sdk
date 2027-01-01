@@ -6,6 +6,8 @@ package com.infimatrix.nova.models;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.List;
+import java.util.Map;
 
 /**
  * EmailLog model.
@@ -19,7 +21,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * @param templateName JSON property template_name.
  * @param subject JSON property subject.
  * @param note JSON property note.
+ * @param failureReason JSON property failure_reason.
  * @param status JSON property status.
+ * @param attachments JSON property attachments.
  * @param createdAt JSON property created_at.
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -34,7 +38,9 @@ public record EmailLog(
     @JsonProperty("template_name") String templateName,
     @JsonProperty("subject") String subject,
     @JsonProperty("note") String note,
+    @JsonProperty("failure_reason") String failureReason,
     @JsonProperty("status") String status,
+    @JsonProperty("attachments") List<Map<String, Object>> attachments,
     @JsonProperty("created_at") String createdAt
 ) {
 }

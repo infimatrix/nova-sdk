@@ -20,6 +20,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * @param phoneNumber JSON property phone_number. Optional.
  * @param timezone JSON property timezone. Optional.
  * @param status JSON property status. Optional.
+ * @param whatsappOptIn Whether this contact has opted in to receive WhatsApp messages. Optional.
  * @param metadata JSON property metadata. Optional.
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -35,6 +36,7 @@ public record PatchedContactRequest(
     @JsonProperty("phone_number") String phoneNumber,
     @JsonProperty("timezone") String timezone,
     @JsonProperty("status") String status,
+    @JsonProperty("whatsapp_opt_in") Boolean whatsappOptIn,
     @JsonProperty("metadata") Object metadata
 ) {
 
@@ -55,6 +57,7 @@ public record PatchedContactRequest(
         private String phoneNumber;
         private String timezone;
         private String status;
+        private Boolean whatsappOptIn;
         private Object metadata;
 
         private Builder() {
@@ -120,6 +123,12 @@ public record PatchedContactRequest(
             return this;
         }
 
+        /** Sets {@code whatsapp_opt_in}. */
+        public Builder whatsappOptIn(Boolean value) {
+            this.whatsappOptIn = value;
+            return this;
+        }
+
         /** Sets {@code metadata}. */
         public Builder metadata(Object value) {
             this.metadata = value;
@@ -128,7 +137,7 @@ public record PatchedContactRequest(
 
         /** Builds the immutable request. */
         public PatchedContactRequest build() {
-            return new PatchedContactRequest(userId, contactIdStr, username, email, firstName, lastName, countryCode, phoneNumber, timezone, status, metadata);
+            return new PatchedContactRequest(userId, contactIdStr, username, email, firstName, lastName, countryCode, phoneNumber, timezone, status, whatsappOptIn, metadata);
         }
     }
 }

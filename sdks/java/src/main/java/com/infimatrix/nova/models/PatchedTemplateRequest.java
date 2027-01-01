@@ -20,6 +20,8 @@ import java.util.List;
  * @param htmlContent JSON property html_content. Optional.
  * @param textContent JSON property text_content. Optional.
  * @param placeholders JSON property placeholders. Optional.
+ * @param attachmentFiles Optional list of default attachments for this template (max 35 MB combined). Optional.
+ * @param clearAttachments Set true on update to remove existing template attachments before saving any new ones. Optional.
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -32,7 +34,9 @@ public record PatchedTemplateRequest(
     @JsonProperty("design_config") Object designConfig,
     @JsonProperty("html_content") String htmlContent,
     @JsonProperty("text_content") String textContent,
-    @JsonProperty("placeholders") List<TemplatePlaceholderRequest> placeholders
+    @JsonProperty("placeholders") List<TemplatePlaceholderRequest> placeholders,
+    @JsonProperty("attachment_files") List<String> attachmentFiles,
+    @JsonProperty("clear_attachments") Boolean clearAttachments
 ) {
 
     /** Returns a new builder for {@link PatchedTemplateRequest}. */
@@ -51,6 +55,8 @@ public record PatchedTemplateRequest(
         private String htmlContent;
         private String textContent;
         private List<TemplatePlaceholderRequest> placeholders;
+        private List<String> attachmentFiles;
+        private Boolean clearAttachments;
 
         private Builder() {
         }
@@ -109,9 +115,21 @@ public record PatchedTemplateRequest(
             return this;
         }
 
+        /** Sets {@code attachment_files}. */
+        public Builder attachmentFiles(List<String> value) {
+            this.attachmentFiles = value;
+            return this;
+        }
+
+        /** Sets {@code clear_attachments}. */
+        public Builder clearAttachments(Boolean value) {
+            this.clearAttachments = value;
+            return this;
+        }
+
         /** Builds the immutable request. */
         public PatchedTemplateRequest build() {
-            return new PatchedTemplateRequest(name, subject, description, status, actionTypes, designConfig, htmlContent, textContent, placeholders);
+            return new PatchedTemplateRequest(name, subject, description, status, actionTypes, designConfig, htmlContent, textContent, placeholders, attachmentFiles, clearAttachments);
         }
     }
 }
